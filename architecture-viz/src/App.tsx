@@ -281,7 +281,7 @@ const StatusLegend = () => (
       ))}
     </div>
   </div>
-}
+)
 
 const DomainNode = ({ data }: { data: DomainNodeData }) => {
   const colors = categoryColors[data.category]
