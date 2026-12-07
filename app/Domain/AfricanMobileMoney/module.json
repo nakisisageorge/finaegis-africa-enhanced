@@ -1,0 +1,58 @@
+{
+    "$schema": "https://finaegis.io/schemas/module.json",
+    "name": "finaegis/african-mobile-money",
+    "version": "1.0.0",
+    "description": "African mobile money provider integrations: M-Pesa, MTN MoMo, Airtel Money, Orange Money, Wave, EcoCash, Paga, Opay, Flutterwave, Chipper Cash, WorldRemit, Paystack, Vodacom, Tigo Pesa, Halopesa, EazzyPay, M-Pawa, MoKash. Supports 18+ providers across 30+ African countries with KYC, transaction processing, webhooks, and compliance.",
+    "type": "optional",
+    "dependencies": {
+        "required": {
+            "finaegis/shared": "^1.0",
+            "finaegis/account": "^1.0",
+            "finaegis/payment": "^1.0",
+            "finaegis/mobile-payment": "^1.0",
+            "finaegis/compliance": "^1.0",
+            "finaegis/fraud": "^1.0"
+        },
+        "optional": {
+            "finaegis/reg-tech": "^1.0",
+            "finaegis/iso20022": "^1.0",
+            "finaegis/iso8583": "^1.0"
+        }
+    },
+    "provides": {
+        "interfaces": [
+            "App\\Domain\\AfricanMobileMoney\\Contracts\\MobileMoneyProviderInterface",
+            "App\\Domain\\AfricanMobileMoney\\Contracts\\MobileMoneyTransactionServiceInterface",
+            "App\\Domain\\AfricanMobileMoney\\Contracts\\MobileMoneyWebhookHandlerInterface",
+            "App\\Domain\\AfricanMobileMoney\\Contracts\\MobileMoneyKYCServiceInterface",
+            "App\\Domain\\AfricanMobileMoney\\Contracts\\MobileMoneyFeeCalculatorInterface",
+            "App\\Domain\\AfricanMobileMoney\\Contracts\\MobileMoneyBalanceServiceInterface"
+        ],
+        "events": [
+            "MobileMoneyTransactionInitiated",
+            "MobileMoneyTransactionCompleted",
+            "MobileMoneyTransactionFailed",
+            "MobileMoneyTransactionExpired",
+            "MobileMoneyWebhookReceived",
+            "MobileMoneyKYCVerified",
+            "MobileMoneyKYCFailed",
+            "MobileMoneyBalanceUpdated",
+            "MobileMoneyFeeCalculated",
+            "MobileMoneyProviderStatusChanged"
+        ],
+        "commands": [
+            "mobile-money:provider:list",
+            "mobile-money:provider:status",
+            "mobile-money:transaction:status",
+            "mobile-money:fee:estimate",
+            "mobile-money:kyc:verify",
+            "mobile-money:sync:rates"
+        ]
+    },
+    "paths": {
+        "routes": "Routes/api.php",
+        "migrations": "Database/Migrations",
+        "config": "Config/african-mobile-money.php",
+        "tests": "Tests"
+    }
+}
